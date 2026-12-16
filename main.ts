@@ -19,13 +19,12 @@ function cellText(value) {
   return JSON.stringify(value); // arrays keep their compact JSON form
 }
 
+const NEEDS_QUOTE = /[",\n\r]/;
+
 function quote(field) {
-  if (
-    field.includes(",") ||
-    field.includes('"') ||
-    field.includes("\n") ||
-    field.includes("\r")
-  ) {
+  // One scan for any of the four quoting triggers; most fields in a
+  // typical table need no quotes and pass through untouched.
+  if (NEEDS_QUOTE.test(field)) {
     return '"' + field.replaceAll('"', '""') + '"';
   }
   return field;
